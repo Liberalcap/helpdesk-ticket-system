@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raise a ticket | Helpdesk</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container content-section page-shell">
+    <div class="mx-auto" style="max-width: 760px">
+        <a class="text-decoration-none subtle small" th:href="@{/tickets}"><i class="bi bi-arrow-left me-1"></i>Back to dashboard</a>
+        <div class="form-card mt-3">
+            <div class="mb-4">
+                <p class="eyebrow mb-2">New request</p>
+                <h1 class="section-title h2 mb-2">Raise a ticket</h1>
+                <p class="subtle mb-0">Tell us what's happening and the support team will take it from here.</p>
+            </div>
+            <form method="post" th:action="@{/tickets/save}" th:object="${ticket}">
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" th:field="*{status}" value="OPEN">
+                <div class="mb-3">
+                    <label class="form-label" for="title">Issue title</label>
+                    <input class="form-control" id="title" type="text" th:field="*{title}" maxlength="255"
+                           placeholder="Briefly describe the issue" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" id="description" th:field="*{description}" maxlength="1000"
+                              placeholder="Include any details that could help us resolve this"></textarea>
+                    <div class="form-text">Up to 1,000 characters.</div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="reportedBy">Your name</label>
+                    <input class="form-control" id="reportedBy" type="text" th:field="*{reportedBy}"
+                           placeholder="Name of the person reporting the issue" required>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label" for="category">Category</label>
+                        <select class="form-select" id="category" th:field="*{category}" required>
+                            <option value="" disabled>Select a category</option>
+                            <option value="Hardware">Hardware</option>
+                            <option value="Software">Software</option>
+                            <option value="Network">Network</option>
+                            <option value="Access">Access</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="priority">Priority</label>
+                        <select class="form-select" id="priority" th:field="*{priority}" required>
+                            <option value="" disabled>Select a priority</option>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end gap-2">
+                    <a class="btn btn-light" th:href="@{/tickets}">Cancel</a>
+                    <button class="btn btn-primary px-4" type="submit"><i class="bi bi-send me-2"></i>Submit ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<footer class="site-footer"><div class="container">IT Helpdesk Ticket Tracker</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
